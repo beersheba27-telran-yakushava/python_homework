@@ -1,7 +1,5 @@
 import pytest
-
 from HW15.src.is_ipv4 import is_ipv4
-
 
 @pytest.mark.parametrize(
     ("ip_address", "expected"),
