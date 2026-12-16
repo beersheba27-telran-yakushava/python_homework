@@ -1,7 +1,5 @@
 import re
-
 from HW15.src.is_ip_octet import ip_octet_pattern
-
 
 def ipv4_pattern() -> str:
     """
@@ -14,7 +12,6 @@ def ipv4_pattern() -> str:
     """
     octet = ip_octet_pattern()
     return rf"{octet}(?:\.{octet}){{3}}"
-
 
 def is_ipv4(ip_address: str) -> bool:
     return re.fullmatch(ipv4_pattern(), ip_address) is not None
