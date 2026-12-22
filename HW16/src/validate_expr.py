@@ -40,23 +40,25 @@ def validate_expr(expr: str) -> tuple[str, list[str], list[str]] | None:
         next_kind = tokens[index + 1][0] if index < len(tokens) - 1 else None
         index += 1
 
-        if kind == "OPEN_PARENTHESIS" and next_kind not in {*OPERANDS, "OPEN_PARENTHESIS"}:
-            return None
-
-        elif kind == "CLOSE_PARENTHESIS" and prev_kind not in {*OPERANDS, "CLOSE_PARENTHESIS"}:
-            return None
-
-        elif kind == "OPERATOR":
-            if not ({prev_kind, next_kind} <= {*OPERANDS, *PARENTHESIS}):
+        match kind:
+            case "OPEN_PARENTHESIS":
+                if next_kind not in {*OPERANDS, "OPEN_PARENTHESIS"}:
+                    return None
+            case "CLOSE_PARENTHESIS":
+                if prev_kind not in {*OPERANDS, "CLOSE_PARENTHESIS"}:
+                    return None
+            case "OPERATOR":
+                if not ({prev_kind, next_kind} <= {*OPERANDS, *PARENTHESIS}):
+                    return None
+                normalized_parts.append(token)
+                operators.append(token)
+            case "NUMBER" | "PYTHON_NAME":
+                if next_kind in OPERANDS:
+                    return None
+                normalized_parts.append(token)
+                operands.append(token)
+            case _:
                 return None
-            normalized_parts.append(token)
-            operators.append(token)
-        
-        elif kind in OPERANDS:
-            if next_kind in OPERANDS:
-                return None
-            normalized_parts.append(token)
-            operands.append(token)
 
     operators.append("")
     return "".join(normalized_parts), operands, operators
